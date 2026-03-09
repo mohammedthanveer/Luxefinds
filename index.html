@@ -1,0 +1,909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LuxeFinds – Curated Picks for the Elevated Life</title>
+  <meta name="description" content="Handpicked fitness gear, home décor, AI gadgets, jewelry, space décor & fashion — curated from Pinterest to your doorstep via Amazon." />
+  <meta name="keywords" content="fitness gear, home decor, AI gadgets, jewelry, space decor, fashion, amazon deals, affiliate" />
+  <meta property="og:title" content="LuxeFinds – Curated Picks for the Elevated Life" />
+  <meta property="og:description" content="Handpicked products your Pinterest feed is obsessed with." />
+  <meta property="og:type" content="website" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Reset & Variables ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --cream:    #F5EFE4;
+      --warm-white: #FDFAF5;
+      --espresso: #1C1007;
+      --mocha:    #3D2B1F;
+      --caramel:  #C68642;
+      --gold:     #E8B86D;
+      --blush:    #E8C5B0;
+      --sage:     #8FA882;
+      --slate:    #5C6B7A;
+      --card-bg:  #FFFDF8;
+      --shadow-sm: 0 2px 12px rgba(28,16,7,0.08);
+      --shadow-md: 0 8px 32px rgba(28,16,7,0.12);
+      --shadow-lg: 0 20px 60px rgba(28,16,7,0.16);
+      --r: 16px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--espresso);
+      overflow-x: hidden;
+      line-height: 1.6;
+    }
+
+    /* ── Grain Overlay ─────────────────────────────────────────── */
+    body::before {
+      content: '';
+      position: fixed; inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+      pointer-events: none; z-index: 9999; opacity: .5;
+    }
+
+    /* ── Typography ─────────────────────────────────────────────── */
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.15; }
+    .serif-italic { font-style: italic; }
+
+    /* ── Nav ────────────────────────────────────────────────────── */
+    nav {
+      position: sticky; top: 0; z-index: 100;
+      background: rgba(245,239,228,0.88);
+      backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(198,132,66,.2);
+      padding: 0 clamp(1.5rem, 5vw, 4rem);
+      display: flex; align-items: center; justify-content: space-between;
+      height: 64px;
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.35rem; font-weight: 900; letter-spacing: -.5px;
+      color: var(--espresso); text-decoration: none;
+    }
+    .nav-logo span { color: var(--caramel); font-style: italic; }
+
+    .nav-links { display: flex; gap: 2rem; list-style: none; }
+    .nav-links a {
+      font-size: .875rem; font-weight: 500; letter-spacing: .03em;
+      color: var(--mocha); text-decoration: none;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--caramel); }
+
+    .nav-badge {
+      background: var(--caramel); color: #fff;
+      font-size: .75rem; font-weight: 500; padding: .35rem .9rem;
+      border-radius: 99px; text-decoration: none; letter-spacing: .04em;
+      transition: background .2s, transform .15s;
+    }
+    .nav-badge:hover { background: var(--mocha); transform: scale(1.04); }
+
+    @media (max-width: 680px) {
+      .nav-links { display: none; }
+    }
+
+    /* ── Hero ───────────────────────────────────────────────────── */
+    .hero {
+      min-height: 92vh;
+      display: grid; place-items: center;
+      padding: clamp(4rem, 10vh, 8rem) clamp(1.5rem, 5vw, 6rem);
+      position: relative; overflow: hidden;
+      background: radial-gradient(ellipse 80% 70% at 60% 40%, #f0e2ca 0%, var(--cream) 70%);
+    }
+
+    .hero-decor {
+      position: absolute; border-radius: 50%; filter: blur(80px); pointer-events: none;
+    }
+    .hero-decor-1 {
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(232,184,109,.35) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      animation: float 8s ease-in-out infinite;
+    }
+    .hero-decor-2 {
+      width: 360px; height: 360px;
+      background: radial-gradient(circle, rgba(143,168,130,.25) 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      animation: float 10s ease-in-out infinite reverse;
+    }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-30px) scale(1.04); }
+    }
+
+    .hero-inner {
+      position: relative; z-index: 1;
+      max-width: 860px; text-align: center;
+    }
+
+    .hero-eyebrow {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: rgba(232,184,109,.18); border: 1px solid rgba(198,132,66,.3);
+      color: var(--caramel); font-size: .8rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; padding: .4rem 1rem; border-radius: 99px;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .6s ease both;
+    }
+    .hero-eyebrow svg { width: 14px; height: 14px; fill: currentColor; }
+
+    .hero-title {
+      font-size: clamp(2.8rem, 7vw, 5.5rem);
+      font-weight: 900; letter-spacing: -.03em;
+      color: var(--espresso);
+      margin-bottom: 1.25rem;
+      animation: fadeUp .7s .1s ease both;
+    }
+    .hero-title .accent { color: var(--caramel); font-style: italic; }
+
+    .hero-sub {
+      font-size: clamp(1rem, 2vw, 1.2rem); font-weight: 300;
+      color: var(--mocha); max-width: 580px; margin: 0 auto 2.5rem;
+      animation: fadeUp .7s .2s ease both;
+    }
+
+    .hero-cta-group {
+      display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp .7s .3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--espresso); color: var(--cream);
+      font-size: .95rem; font-weight: 500; letter-spacing: .04em;
+      padding: .85rem 2rem; border-radius: 99px; text-decoration: none;
+      display: inline-flex; align-items: center; gap: .5rem;
+      transition: background .25s, transform .2s, box-shadow .25s;
+      box-shadow: 0 4px 20px rgba(28,16,7,.2);
+    }
+    .btn-primary:hover { background: var(--caramel); transform: translateY(-2px); box-shadow: 0 8px 32px rgba(198,132,66,.35); }
+
+    .btn-outline {
+      background: transparent; color: var(--espresso);
+      font-size: .95rem; font-weight: 500; letter-spacing: .04em;
+      padding: .85rem 2rem; border-radius: 99px; text-decoration: none;
+      border: 1.5px solid var(--espresso);
+      transition: background .25s, color .25s, transform .2s;
+    }
+    .btn-outline:hover { background: var(--espresso); color: var(--cream); transform: translateY(-2px); }
+
+    .hero-stats {
+      display: flex; gap: 2.5rem; justify-content: center; flex-wrap: wrap;
+      margin-top: 3.5rem; padding-top: 2rem; border-top: 1px solid rgba(28,16,7,.1);
+      animation: fadeUp .7s .4s ease both;
+    }
+    .stat { text-align: center; }
+    .stat-num { font-family: 'Playfair Display', serif; font-size: 1.8rem; font-weight: 700; color: var(--caramel); }
+    .stat-label { font-size: .78rem; color: var(--slate); letter-spacing: .06em; text-transform: uppercase; }
+
+    /* ── Section Shared ─────────────────────────────────────────── */
+    section { padding: clamp(4rem, 8vh, 7rem) clamp(1.5rem, 5vw, 5rem); }
+
+    .section-eyebrow {
+      display: inline-block; font-size: .75rem; font-weight: 500;
+      letter-spacing: .14em; text-transform: uppercase; color: var(--caramel);
+      margin-bottom: .75rem;
+    }
+    .section-title {
+      font-size: clamp(2rem, 4vw, 3rem); font-weight: 700;
+      color: var(--espresso); margin-bottom: .5rem;
+    }
+    .section-sub {
+      font-size: 1rem; color: var(--slate); max-width: 520px;
+    }
+    .section-header { margin-bottom: 3rem; }
+
+    /* ── Category Pills ─────────────────────────────────────────── */
+    .categories {
+      background: var(--warm-white);
+      border-top: 1px solid rgba(28,16,7,.07);
+      border-bottom: 1px solid rgba(28,16,7,.07);
+      padding: 2rem clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .cat-scroll {
+      display: flex; gap: .75rem; overflow-x: auto;
+      scrollbar-width: none; padding-bottom: .25rem;
+    }
+    .cat-scroll::-webkit-scrollbar { display: none; }
+
+    .cat-pill {
+      flex-shrink: 0; display: inline-flex; align-items: center; gap: .4rem;
+      background: var(--cream); border: 1.5px solid rgba(28,16,7,.12);
+      color: var(--mocha); font-size: .85rem; font-weight: 500;
+      padding: .5rem 1.2rem; border-radius: 99px; cursor: pointer;
+      transition: all .2s; text-decoration: none;
+    }
+    .cat-pill:hover, .cat-pill.active {
+      background: var(--espresso); color: var(--cream); border-color: var(--espresso);
+    }
+    .cat-pill .emoji { font-size: 1rem; }
+
+    /* ── Product Grid ───────────────────────────────────────────── */
+    .products { background: var(--cream); }
+
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
+      gap: 1.75rem;
+    }
+
+    .product-card {
+      background: var(--card-bg); border-radius: var(--r);
+      overflow: hidden; box-shadow: var(--shadow-sm);
+      border: 1px solid rgba(28,16,7,.07);
+      transition: transform .3s, box-shadow .3s;
+      display: flex; flex-direction: column;
+    }
+    .product-card:hover {
+      transform: translateY(-6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .product-img-wrap {
+      position: relative; padding-top: 100%; overflow: hidden;
+      background: linear-gradient(135deg, #f0e8d8, #e8d8c0);
+    }
+    .product-img-wrap img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; transition: transform .5s ease;
+    }
+    .product-card:hover .product-img-wrap img { transform: scale(1.07); }
+
+    .product-badge {
+      position: absolute; top: 12px; left: 12px;
+      background: var(--caramel); color: #fff;
+      font-size: .7rem; font-weight: 600; letter-spacing: .06em;
+      text-transform: uppercase; padding: .3rem .7rem; border-radius: 6px;
+    }
+    .product-badge.hot { background: #C0392B; }
+    .product-badge.new { background: var(--sage); }
+
+    .product-wishlist {
+      position: absolute; top: 12px; right: 12px;
+      width: 34px; height: 34px; border-radius: 50%;
+      background: rgba(253,250,245,.85); backdrop-filter: blur(4px);
+      border: 1px solid rgba(28,16,7,.1);
+      display: grid; place-items: center; cursor: pointer;
+      transition: background .2s, transform .2s;
+      font-size: 1rem;
+    }
+    .product-wishlist:hover { background: #fff; transform: scale(1.1); }
+
+    .product-body { padding: 1.1rem 1.25rem 1.25rem; flex: 1; display: flex; flex-direction: column; }
+
+    .product-category {
+      font-size: .72rem; font-weight: 500; letter-spacing: .1em;
+      text-transform: uppercase; color: var(--caramel); margin-bottom: .35rem;
+    }
+    .product-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.05rem; font-weight: 700; color: var(--espresso);
+      margin-bottom: .4rem; line-height: 1.3;
+    }
+    .product-desc {
+      font-size: .82rem; color: var(--slate); line-height: 1.5;
+      margin-bottom: auto; padding-bottom: .75rem;
+    }
+
+    .product-stars { display: flex; align-items: center; gap: .3rem; margin-bottom: .75rem; }
+    .stars { color: #E8B86D; font-size: .9rem; letter-spacing: -.02em; }
+    .rating-count { font-size: .75rem; color: var(--slate); }
+
+    .product-price-row {
+      display: flex; align-items: baseline; gap: .5rem; margin-bottom: 1rem;
+    }
+    .price-current { font-family: 'Playfair Display', serif; font-size: 1.3rem; font-weight: 700; color: var(--espresso); }
+    .price-original { font-size: .85rem; color: var(--slate); text-decoration: line-through; }
+    .price-save { font-size: .75rem; font-weight: 600; color: var(--sage); }
+
+    .btn-buy {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: .5rem;
+      background: var(--espresso); color: var(--cream);
+      font-size: .88rem; font-weight: 500; letter-spacing: .04em;
+      padding: .75rem 1rem; border-radius: 10px; text-decoration: none;
+      border: none; cursor: pointer;
+      transition: background .25s, transform .15s;
+    }
+    .btn-buy:hover { background: var(--caramel); transform: scale(1.015); }
+    .btn-buy svg { width: 15px; height: 15px; fill: currentColor; }
+
+    .btn-price {
+      width: 100%; display: flex; align-items: center; justify-content: center; gap: .5rem;
+      background: transparent; color: var(--espresso);
+      font-size: .83rem; font-weight: 500; letter-spacing: .04em;
+      padding: .6rem 1rem; border-radius: 10px; text-decoration: none;
+      border: 1.5px solid rgba(28,16,7,.18); cursor: pointer;
+      margin-top: .5rem;
+      transition: border-color .2s, color .2s;
+    }
+    .btn-price:hover { border-color: var(--caramel); color: var(--caramel); }
+
+    /* ── Featured Banner ────────────────────────────────────────── */
+    .featured {
+      background: var(--espresso);
+      padding: clamp(3.5rem, 7vh, 6rem) clamp(1.5rem, 5vw, 5rem);
+    }
+
+    .featured-inner {
+      max-width: 1100px; margin: 0 auto;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 3rem; align-items: center;
+    }
+    @media (max-width: 720px) { .featured-inner { grid-template-columns: 1fr; } }
+
+    .featured-label {
+      font-size: .75rem; letter-spacing: .15em; text-transform: uppercase;
+      color: var(--gold); font-weight: 500; margin-bottom: 1rem;
+    }
+    .featured-title {
+      font-size: clamp(2rem, 4vw, 3.2rem); font-weight: 900;
+      color: var(--cream); line-height: 1.1; margin-bottom: 1rem;
+    }
+    .featured-title .italic { font-style: italic; color: var(--gold); }
+    .featured-desc { color: rgba(245,239,228,.65); font-size: 1rem; margin-bottom: 2rem; line-height: 1.7; }
+
+    .featured-img-wrap {
+      border-radius: 20px; overflow: hidden;
+      background: linear-gradient(135deg, #2a1a0e, #4a2c1a);
+      aspect-ratio: 4/3; display: grid; place-items: center;
+      position: relative;
+    }
+    .featured-img-placeholder {
+      font-size: 6rem; opacity: .6;
+      animation: float 6s ease-in-out infinite;
+    }
+    .featured-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(circle at 50% 50%, rgba(232,184,109,.12), transparent 70%);
+    }
+
+    /* ── Benefits ───────────────────────────────────────────────── */
+    .benefits { background: var(--warm-white); }
+
+    .benefits-grid {
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1.5rem;
+      max-width: 1100px; margin: 0 auto;
+    }
+
+    .benefit-card {
+      background: var(--cream); border-radius: 14px;
+      padding: 1.75rem 1.5rem; border: 1px solid rgba(28,16,7,.08);
+      transition: transform .25s, box-shadow .25s;
+    }
+    .benefit-card:hover { transform: translateY(-4px); box-shadow: var(--shadow-md); }
+    .benefit-icon { font-size: 2rem; margin-bottom: 1rem; }
+    .benefit-title { font-family: 'Playfair Display', serif; font-size: 1.1rem; font-weight: 700; color: var(--espresso); margin-bottom: .4rem; }
+    .benefit-text { font-size: .85rem; color: var(--slate); line-height: 1.6; }
+
+    /* ── Pinterest CTA ──────────────────────────────────────────── */
+    .pinterest-cta {
+      background: linear-gradient(135deg, #f5e8d8 0%, #ead6be 100%);
+      text-align: center; padding: clamp(4rem, 8vh, 7rem) clamp(1.5rem, 5vw, 5rem);
+      border-top: 1px solid rgba(198,132,66,.2);
+    }
+    .pinterest-cta .section-title { margin-bottom: 1rem; }
+    .pinterest-cta .section-sub { margin: 0 auto 2rem; text-align: center; }
+
+    .pin-btn {
+      display: inline-flex; align-items: center; gap: .7rem;
+      background: #E60023; color: #fff;
+      font-size: 1rem; font-weight: 500; padding: .9rem 2.2rem;
+      border-radius: 99px; text-decoration: none;
+      transition: background .2s, transform .2s, box-shadow .2s;
+      box-shadow: 0 4px 20px rgba(230,0,35,.25);
+    }
+    .pin-btn:hover { background: #c0001e; transform: translateY(-2px); box-shadow: 0 8px 32px rgba(230,0,35,.3); }
+    .pin-icon { font-size: 1.3rem; }
+
+    /* ── Footer ─────────────────────────────────────────────────── */
+    footer {
+      background: var(--espresso); color: rgba(245,239,228,.7);
+      padding: 3rem clamp(1.5rem, 5vw, 5rem) 2rem;
+    }
+    .footer-top {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 2rem;
+      padding-bottom: 2rem; border-bottom: 1px solid rgba(245,239,228,.1);
+      margin-bottom: 1.5rem;
+    }
+    .footer-brand { max-width: 280px; }
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900; color: var(--cream);
+      display: block; margin-bottom: .6rem;
+    }
+    .footer-logo span { color: var(--gold); font-style: italic; }
+    .footer-brand p { font-size: .83rem; line-height: 1.6; }
+
+    .footer-links h4 { color: var(--cream); font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; margin-bottom: .75rem; }
+    .footer-links ul { list-style: none; display: flex; flex-direction: column; gap: .4rem; }
+    .footer-links a { color: rgba(245,239,228,.6); font-size: .85rem; text-decoration: none; transition: color .2s; }
+    .footer-links a:hover { color: var(--gold); }
+
+    .footer-bottom {
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 1rem;
+      font-size: .78rem; color: rgba(245,239,228,.4);
+    }
+    .affiliate-disclaimer {
+      font-size: .75rem; color: rgba(245,239,228,.4);
+      border-top: 1px solid rgba(245,239,228,.08); padding-top: 1.25rem; margin-top: 1.25rem;
+    }
+
+    /* ── Scroll Reveal ──────────────────────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity .6s ease, transform .6s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-delay-1 { transition-delay: .1s; }
+    .reveal-delay-2 { transition-delay: .2s; }
+    .reveal-delay-3 { transition-delay: .3s; }
+
+    /* ── Toast / Click Tracker ──────────────────────────────────── */
+    #toast {
+      position: fixed; bottom: 1.5rem; right: 1.5rem; z-index: 9998;
+      background: var(--espresso); color: var(--cream);
+      font-size: .85rem; padding: .75rem 1.25rem; border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      transform: translateY(100px); opacity: 0;
+      transition: transform .35s ease, opacity .35s ease;
+      pointer-events: none;
+    }
+    #toast.show { transform: translateY(0); opacity: 1; }
+
+    /* ── Analytics Panel ────────────────────────────────────────── */
+    #analytics-bar {
+      position: fixed; top: 64px; right: 0; z-index: 90;
+      background: var(--warm-white); border: 1px solid rgba(28,16,7,.1);
+      border-radius: 12px 0 0 12px; padding: .85rem 1.25rem;
+      box-shadow: var(--shadow-md); font-size: .8rem;
+      display: none;
+    }
+    #analytics-bar.open { display: block; }
+    #analytics-bar h4 { font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--slate); margin-bottom: .6rem; }
+    .analytic-row { display: flex; justify-content: space-between; gap: 1.5rem; color: var(--espresso); }
+    .analytic-row strong { font-family: 'Playfair Display', serif; font-size: 1.1rem; }
+
+    #analytics-toggle {
+      position: fixed; bottom: 1.5rem; left: 1.5rem; z-index: 9998;
+      background: var(--espresso); color: var(--cream);
+      border: none; cursor: pointer; font-size: .75rem;
+      padding: .5rem .9rem; border-radius: 99px; letter-spacing: .04em;
+      font-family: 'DM Sans', sans-serif;
+      transition: background .2s;
+    }
+    #analytics-toggle:hover { background: var(--caramel); }
+
+    /* ── Sticky CTA Mobile ──────────────────────────────────────── */
+    @media (max-width: 600px) {
+      .sticky-mobile-cta {
+        display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 80;
+        background: var(--warm-white); border-top: 1px solid rgba(28,16,7,.1);
+        padding: .75rem 1.25rem; gap: .75rem;
+      }
+      .sticky-mobile-cta a { flex: 1; text-align: center; }
+    }
+    .sticky-mobile-cta { display: none; }
+
+    /* ── Utility ────────────────────────────────────────────────── */
+    .max-w { max-width: 1200px; margin: 0 auto; }
+    .divider { height: 1px; background: rgba(28,16,7,.08); }
+  </style>
+</head>
+<body>
+
+<!-- ── NAV ──────────────────────────────────────────────────────── -->
+<nav>
+  <a href="#" class="nav-logo">Luxe<span>Finds</span></a>
+  <ul class="nav-links">
+    <li><a href="#products">Shop</a></li>
+    <li><a href="#fitness">Fitness</a></li>
+    <li><a href="#decor">Décor</a></li>
+    <li><a href="#fashion">Fashion</a></li>
+    <li><a href="#gadgets">Gadgets</a></li>
+  </ul>
+  <a href="#products" class="nav-badge">✨ New Arrivals</a>
+</nav>
+
+<!-- ── HERO ─────────────────────────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-decor hero-decor-1"></div>
+  <div class="hero-decor hero-decor-2"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">
+      <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+      From Pinterest → to Your Hands
+    </div>
+    <h1 class="hero-title">
+      Life's Best Finds,<br/>
+      <span class="accent">Curated for You</span>
+    </h1>
+    <p class="hero-sub">
+      Handpicked fitness gear, dreamy décor, AI gadgets, statement jewelry &amp; style — everything trending on Pinterest, now shoppable in one place.
+    </p>
+    <div class="hero-cta-group">
+      <a href="#products" class="btn-primary">
+        Shop the Curation
+        <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor"><path d="M12 4l-1.41 1.41L16.17 11H4v2h12.17l-5.58 5.59L12 20l8-8z"/></svg>
+      </a>
+      <a href="#featured" class="btn-outline">Featured Picks</a>
+    </div>
+    <div class="hero-stats" style="justify-content: center;">
+      <div class="stat"><div class="stat-num">500+</div><div class="stat-label">Curated Products</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ── CATEGORY PILLS ────────────────────────────────────────────── -->
+<div class="categories">
+  <div class="cat-scroll">
+    <a href="#" class="cat-pill active" onclick="filterCategory('all', this)"><span class="emoji">✨</span> All Finds</a>
+    <a href="#fitness" class="cat-pill" onclick="filterCategory('fitness', this)"><span class="emoji">🏋️</span> Fitness</a>
+    <a href="#decor" class="cat-pill" onclick="filterCategory('decor', this)"><span class="emoji">🏡</span> Home Décor</a>
+    <a href="#space" class="cat-pill" onclick="filterCategory('space', this)"><span class="emoji">🌌</span> Space Décor</a>
+    <a href="#gadgets" class="cat-pill" onclick="filterCategory('gadgets', this)"><span class="emoji">🤖</span> AI Gadgets</a>
+    <a href="#jewelry" class="cat-pill" onclick="filterCategory('jewelry', this)"><span class="emoji">💎</span> Jewelry</a>
+    <a href="#fashion" class="cat-pill" onclick="filterCategory('fashion', this)"><span class="emoji">👗</span> Fashion</a>
+  </div>
+</div>
+
+<!-- ── PRODUCTS ───────────────────────────────────────────────────── -->
+<section class="products" id="products">
+  <div class="max-w">
+    <div class="section-header reveal">
+      <span class="section-eyebrow">Pinterest's Most-Pinned</span>
+      <h2 class="section-title">Shop the <em>Curation</em></h2>
+      <p class="section-sub">Every item is Amazon Prime eligible. Click to check live pricing.</p>
+    </div>
+    <div class="products-grid" id="product-grid">
+      <!-- Cards injected by JS -->
+    </div>
+  </div>
+</section>
+
+<!-- ── FEATURED BANNER ────────────────────────────────────────────── -->
+<section class="featured" id="featured">
+  <div class="featured-inner max-w">
+    <div>
+      <p class="featured-label">★ Editor's Pick of the Month</p>
+      <h2 class="featured-title">The <span class="italic">Galaxy Projector</span> Everyone's Obsessing Over</h2>
+      <p class="featured-desc">Transform any room into a cosmos. This aurora star projector has taken Pinterest by storm. Perfect for bedrooms, meditation spaces, and galaxy-themed parties.</p>
+      <a href="https://www.amazon.com/s?k=galaxy+projector+star+night+light&tag=YOURTAG-20" target="_blank" rel="noopener noreferrer sponsored" class="btn-primary" onclick="trackClick('featured_galaxy_projector')">
+        Check Price on Amazon
+        <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor"><path d="M19 19H5V5h7V3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2v-7h-2v7zM14 3v2h3.59l-9.83 9.83 1.41 1.41L19 6.41V10h2V3h-7z"/></svg>
+      </a>
+    </div>
+    <div class="featured-img-wrap">
+      <div class="featured-glow"></div>
+      <div class="featured-img-placeholder">🌌</div>
+    </div>
+  </div>
+</section>
+
+<!-- ── BENEFITS ───────────────────────────────────────────────────── -->
+<section class="benefits">
+  <div class="max-w">
+    <div class="section-header reveal" style="text-align:center;margin-bottom:2.5rem;">
+      <span class="section-eyebrow">Why LuxeFinds</span>
+      <h2 class="section-title" style="text-align:center;">Shopping Made <em>Effortless</em></h2>
+    </div>
+    <div class="benefits-grid">
+      <div class="benefit-card reveal">
+        <div class="benefit-icon">🔍</div>
+        <div class="benefit-title">Hand-Curated Daily</div>
+        <div class="benefit-text">Our editors scour Pinterest trends to surface only the best-rated, most-loved products.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-1">
+        <div class="benefit-icon">🚀</div>
+        <div class="benefit-title">Amazon Prime Fast</div>
+        <div class="benefit-text">Every pick ships via Amazon — meaning fast, reliable delivery you can count on.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-2">
+        <div class="benefit-icon">💰</div>
+        <div class="benefit-title">Price-Tracked</div>
+        <div class="benefit-text">We monitor prices so you never miss a deal. Click "Check Price" for the live Amazon rate.</div>
+      </div>
+      <div class="benefit-card reveal reveal-delay-3">
+        <div class="benefit-icon">⭐</div>
+        <div class="benefit-title">4-Star Minimum</div>
+        <div class="benefit-text">No junk. Every product must clear a 4-star rating threshold with 100+ reviews to be listed.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── PINTEREST CTA ──────────────────────────────────────────────── -->
+<section class="pinterest-cta">
+  <div class="max-w">
+    <span class="section-eyebrow">📌 Follow Along</span>
+    <h2 class="section-title">Discover More on <em>Pinterest</em></h2>
+    <p class="section-sub">New finds pinned daily. Follow our board for the freshest drops in fitness, décor, fashion &amp; tech.</p>
+    <a href="https://in.pinterest.com/PixVerseCreations27/?actingBusinessId=1031324520826598691" target="_blank" rel="noopener noreferrer" class="pin-btn" onclick="trackClick('pinterest_follow')">
+      <span class="pin-icon">📌</span> Follow on Pinterest
+    </a>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────────────────────── -->
+<footer>
+  <div class="max-w">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="footer-logo">Luxe<span>Finds</span></a>
+        <p>Your Pinterest-to-Amazon shortcut for curated living. We find it, you love it.</p>
+      </div>
+      <div class="footer-links">
+        <h4>Shop By</h4>
+        <ul>
+          <li><a href="#fitness">🏋️ Fitness</a></li>
+          <li><a href="#decor">🏡 Home Décor</a></li>
+          <li><a href="#space">🌌 Space Décor</a></li>
+          <li><a href="#gadgets">🤖 AI Gadgets</a></li>
+          <li><a href="#jewelry">💎 Jewelry</a></li>
+          <li><a href="#fashion">👗 Fashion</a></li>
+        </ul>
+      </div>
+      <div class="footer-links">
+        <h4>Info</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Affiliate Disclosure</a></li>
+          <li><a href="#">Contact Us</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 LuxeFinds. All rights reserved.</span>
+      <span>Built with ❤️ for Pinterest shoppers</span>
+    </div>
+    <div class="affiliate-disclaimer">
+      <strong style="color:rgba(245,239,228,.6)">Affiliate Disclosure:</strong> LuxeFinds participates in the Amazon Services LLC Associates Program. As an Amazon Associate, we earn from qualifying purchases at no extra cost to you. Prices and availability are subject to change.
+    </div>
+  </div>
+</footer>
+
+<!-- ── STICKY MOBILE CTA ──────────────────────────────────────────── -->
+<div class="sticky-mobile-cta">
+  <a href="#products" class="btn-primary" style="font-size:.85rem;padding:.7rem 1rem;">Shop Now</a>
+  <a href="https://pinterest.com" class="btn-outline" style="font-size:.85rem;padding:.7rem 1rem;">Pinterest</a>
+</div>
+
+<!-- ── TOAST ─────────────────────────────────────────────────────── -->
+<div id="toast">✓ Opening Amazon…</div>
+
+<!-- ── ANALYTICS PANEL ───────────────────────────────────────────── -->
+<button id="analytics-toggle" onclick="toggleAnalytics()">📊 Clicks</button>
+<div id="analytics-bar">
+  <h4>Click Tracker</h4>
+  <div class="analytic-row"><span>Total Clicks</span><strong id="stat-total">0</strong></div>
+  <div class="analytic-row"><span>Unique Products</span><strong id="stat-unique">0</strong></div>
+  <div class="analytic-row"><span>Top Clicked</span><strong id="stat-top">—</strong></div>
+</div>
+
+<script>
+/* ─────────────────────────────────────────────────────────────────────
+   PRODUCT DATA — Replace Amazon links & images with your Associates tag
+───────────────────────────────────────────────────────────────────── */
+const AMAZON_TAG = 'YOURTAG-20'; // ← Replace with your Amazon Associates tag
+
+const products = [
+  /* FITNESS */
+  { id: 'resistance-bands', name: 'Pro Resistance Band Set', category: 'fitness', emoji: '💪',
+    desc: 'Full-body workout anywhere. 5 levels, door anchor included.', rating: 4.8, reviews: 12843,
+    price: 29.99, originalPrice: 44.99,
+    badge: 'Hot', badgeType: 'hot', keyword: 'resistance+band+set+workout+home' },
+  { id: 'yoga-mat', name: 'Luxury Thick Yoga Mat', category: 'fitness', emoji: '🧘',
+    desc: 'Extra-thick, non-slip, eco-friendly material. Pinterest-famous.', rating: 4.7, reviews: 9210,
+    price: 39.99, originalPrice: 59.99,
+    badge: 'Top Pick', badgeType: '', keyword: 'thick+non+slip+yoga+mat+premium' },
+  { id: 'massage-gun', name: 'Percussion Massage Gun', category: 'fitness', emoji: '🔫',
+    desc: 'Deep tissue relief in your hands. 6 heads, quiet motor.', rating: 4.6, reviews: 7534,
+    price: 59.99, originalPrice: 89.99,
+    badge: 'Sale', badgeType: '', keyword: 'percussion+massage+gun+deep+tissue' },
+
+  /* HOME DÉCOR */
+  { id: 'candle-set', name: 'Luxury Soy Candle Set', category: 'decor', emoji: '🕯️',
+    desc: 'Hand-poured, botanical scented. A Pinterest home staple.', rating: 4.9, reviews: 5621,
+    price: 34.99, originalPrice: 49.99,
+    badge: 'New', badgeType: 'new', keyword: 'luxury+soy+candle+set+botanical' },
+  { id: 'wall-art', name: 'Boho Macramé Wall Hanging', category: 'decor', emoji: '🎨',
+    desc: 'Handwoven, natural cotton. Instantly elevates any wall.', rating: 4.7, reviews: 3892,
+    price: 27.99, originalPrice: 39.99,
+    badge: '', badgeType: '', keyword: 'boho+macrame+wall+hanging+decor' },
+
+  /* SPACE DÉCOR */
+  { id: 'galaxy-projector', name: 'Aurora Galaxy Projector', category: 'space', emoji: '🌌',
+    desc: 'Transform rooms into a starry cosmos. Remote + timer control.', rating: 4.8, reviews: 18420,
+    price: 44.99, originalPrice: 69.99,
+    badge: 'Hot', badgeType: 'hot', keyword: 'galaxy+projector+aurora+star+night+light' },
+  { id: 'moon-lamp', name: '3D Moon Lamp', category: 'space', emoji: '🌕',
+    desc: '16 colors, touch &amp; remote control. Perfect night light.', rating: 4.6, reviews: 22100,
+    price: 19.99, originalPrice: 34.99,
+    badge: 'Bestseller', badgeType: '', keyword: '3d+moon+lamp+led+color+changing' },
+  { id: 'star-curtain', name: 'LED Star Curtain Lights', category: 'space', emoji: '⭐',
+    desc: 'Fairy light curtain for dreamy cosmic bedroom vibes.', rating: 4.7, reviews: 8934,
+    price: 22.99, originalPrice: 35.99,
+    badge: 'New', badgeType: 'new', keyword: 'led+star+curtain+fairy+lights+bedroom' },
+
+  /* AI GADGETS */
+  { id: 'ai-ring', name: 'Smart Health Ring', category: 'gadgets', emoji: '💍',
+    desc: 'AI-powered sleep, HRV &amp; activity tracking. Discreet &amp; stylish.', rating: 4.5, reviews: 4231,
+    price: 249.99, originalPrice: 299.99,
+    badge: 'Premium', badgeType: '', keyword: 'smart+health+tracking+ring+fitness' },
+  { id: 'ai-camera', name: 'AI Gesture Camera', category: 'gadgets', emoji: '📸',
+    desc: 'Auto-track, auto-shoot. Perfect solo content creator tool.', rating: 4.6, reviews: 6782,
+    price: 79.99, originalPrice: 119.99,
+    badge: 'Hot', badgeType: 'hot', keyword: 'ai+tracking+phone+holder+content+creator+camera' },
+
+  /* JEWELRY */
+  { id: 'layered-necklace', name: 'Layered Gold Necklace Set', category: 'jewelry', emoji: '📿',
+    desc: '18K gold-plated, tarnish-resistant. Pinterest&#39;s #1 dainty set.', rating: 4.8, reviews: 14930,
+    price: 24.99, originalPrice: 39.99,
+    badge: 'Top Pick', badgeType: '', keyword: 'layered+gold+necklace+set+dainty+jewelry' },
+  { id: 'crystal-earrings', name: 'Crystal Drop Earrings', category: 'jewelry', emoji: '💎',
+    desc: 'Sparkling crystal teardrops, hypoallergenic hooks.', rating: 4.7, reviews: 7821,
+    price: 14.99, originalPrice: 24.99,
+    badge: 'New', badgeType: 'new', keyword: 'crystal+drop+earrings+sparkling+dangle' },
+
+  /* FASHION */
+  { id: 'cozy-set', name: 'Ribbed Lounge Matching Set', category: 'fashion', emoji: '👗',
+    desc: 'Ultra-soft ribbed knit. The cozy look everyone&#39;s pinning.', rating: 4.7, reviews: 11234,
+    price: 42.99, originalPrice: 62.99,
+    badge: 'Hot', badgeType: 'hot', keyword: 'ribbed+lounge+set+matching+cozy+women' },
+  { id: 'silk-dress', name: 'Satin Slip Midi Dress', category: 'fashion', emoji: '👘',
+    desc: 'Effortless elegance. Wear day-to-night. All sizes.', rating: 4.6, reviews: 9340,
+    price: 37.99, originalPrice: 55.99,
+    badge: 'Trending', badgeType: '', keyword: 'satin+slip+midi+dress+women+elegant' },
+];
+
+/* ─────────────────────────────────────────────────────────────────────
+   CLICK ANALYTICS — localStorage-based tracking
+───────────────────────────────────────────────────────────────────── */
+let clickData = {};
+try { clickData = JSON.parse(localStorage.getItem('lf_clicks') || '{}'); } catch(e){}
+
+function trackClick(productId, productName) {
+  clickData[productId] = (clickData[productId] || 0) + 1;
+  try { localStorage.setItem('lf_clicks', JSON.stringify(clickData)); } catch(e){}
+  updateAnalyticsUI();
+  showToast(productName ? `Opening Amazon for: ${productName}` : 'Opening Amazon…');
+}
+
+function updateAnalyticsUI() {
+  const total = Object.values(clickData).reduce((a,b)=>a+b,0);
+  const unique = Object.keys(clickData).length;
+  const topEntry = Object.entries(clickData).sort((a,b)=>b[1]-a[1])[0];
+  document.getElementById('stat-total').textContent = total;
+  document.getElementById('stat-unique').textContent = unique;
+  document.getElementById('stat-top').textContent = topEntry ? topEntry[0].replace(/-/g,' ') : '—';
+}
+
+let toastTimer;
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = '✓ ' + msg;
+  toast.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => toast.classList.remove('show'), 2800);
+}
+
+function toggleAnalytics() {
+  document.getElementById('analytics-bar').classList.toggle('open');
+  updateAnalyticsUI();
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   PRODUCT CARD RENDERER
+───────────────────────────────────────────────────────────────────── */
+function buildAmazonUrl(keyword) {
+  return `https://www.amazon.com/s?k=${keyword}&tag=${AMAZON_TAG}`;
+}
+
+function starStr(rating) {
+  const full = Math.floor(rating);
+  const half = rating % 1 >= 0.5 ? 1 : 0;
+  const empty = 5 - full - half;
+  return '★'.repeat(full) + (half ? '½' : '') + '☆'.repeat(empty);
+}
+
+function formatReviews(n) {
+  return n >= 1000 ? (n/1000).toFixed(1) + 'k' : n;
+}
+
+function renderProducts(filter = 'all') {
+  const grid = document.getElementById('product-grid');
+  const list = filter === 'all' ? products : products.filter(p => p.category === filter);
+  grid.innerHTML = list.map((p, i) => {
+    const amazonUrl = buildAmazonUrl(p.keyword);
+    const saving = Math.round((1 - p.price/p.originalPrice)*100);
+    return `
+    <div class="product-card reveal" style="transition-delay:${(i % 4) * 0.08}s" data-category="${p.category}">
+      <div class="product-img-wrap">
+        <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:5rem;background:linear-gradient(135deg,#f0e8d8,#e8d8c0);">${p.emoji}</div>
+        ${p.badge ? `<span class="product-badge ${p.badgeType}">${p.badge}</span>` : ''}
+        <button class="product-wishlist" title="Save to wishlist" onclick="event.preventDefault(); this.textContent = this.textContent === '🤍' ? '❤️' : '🤍'">🤍</button>
+      </div>
+      <div class="product-body">
+        <div class="product-category">${p.category}</div>
+        <h3 class="product-name">${p.name}</h3>
+        <p class="product-desc">${p.desc}</p>
+        <div class="product-stars">
+          <span class="stars">${'★'.repeat(Math.floor(p.rating))}</span>
+          <span class="rating-count">${p.rating} (${formatReviews(p.reviews)})</span>
+        </div>
+        <div class="product-price-row">
+          <span class="price-current">$${p.price}</span>
+          <span class="price-original">$${p.originalPrice}</span>
+          <span class="price-save">Save ${saving}%</span>
+        </div>
+        <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer sponsored"
+           class="btn-buy" onclick="trackClick('${p.id}', '${p.name}')">
+          <svg viewBox="0 0 24 24"><path d="M7 18c-1.1 0-1.99.9-1.99 2S5.9 22 7 22s2-.9 2-2-.9-2-2-2zM1 2v2h2l3.6 7.59-1.35 2.45c-.16.28-.25.61-.25.96C5 16.1 5.9 17 7 17h12v-2H7.42c-.14 0-.25-.11-.25-.25l.03-.12.9-1.63H19c.75 0 1.41-.41 1.75-1.03l3.58-6.49c.08-.14.12-.31.12-.48 0-.55-.45-1-1-1H5.21l-.94-2H1zm16 16c-1.1 0-1.99.9-1.99 2s.89 2 1.99 2 2-.9 2-2-.9-2-2-2z"/></svg>
+          Buy Now on Amazon
+        </a>
+        <a href="${amazonUrl}" target="_blank" rel="noopener noreferrer sponsored"
+           class="btn-price" onclick="trackClick('${p.id}_price', '${p.name}')">
+          💰 Check Current Price
+        </a>
+      </div>
+    </div>`;
+  }).join('');
+  observeReveal();
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   CATEGORY FILTER
+───────────────────────────────────────────────────────────────────── */
+function filterCategory(cat, el) {
+  event.preventDefault();
+  document.querySelectorAll('.cat-pill').forEach(p => p.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts(cat);
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   SCROLL REVEAL
+───────────────────────────────────────────────────────────────────── */
+function observeReveal() {
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); io.unobserve(e.target); }});
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+}
+
+/* ─────────────────────────────────────────────────────────────────────
+   INIT
+───────────────────────────────────────────────────────────────────── */
+renderProducts();
+updateAnalyticsUI();
+
+// Pinterest UTM param extraction (when coming from Pinterest pins)
+const urlParams = new URLSearchParams(window.location.search);
+if (urlParams.get('utm_source') === 'pinterest') {
+  // Log Pinterest traffic
+  const pinterestHits = parseInt(localStorage.getItem('lf_pinterest_hits') || '0') + 1;
+  try { localStorage.setItem('lf_pinterest_hits', pinterestHits); } catch(e){}
+}
+
+// Sticky mobile CTA
+if (window.innerWidth <= 600) {
+  document.querySelector('.sticky-mobile-cta').style.display = 'flex';
+}
+</script>
+
+</body>
+</html>
